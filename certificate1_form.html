@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Cortex 2.0 Certificate Generator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    canvas {
+      display: block;
+      margin: 20px auto;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <h2>🎓 Deep Cortex 2.0 - Certificate Generator</h2>
+
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <br />
+  <button onclick="generateCertificate()">Generate & Download</button>
+
+  <canvas id="certificateCanvas" width="1086" height="768"></canvas>
+
+  <script>
+    function generateCertificate() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) {
+        alert("⚠️ Please enter your name before generating the certificate!");
+        return;
+      }
+
+      const canvas = document.getElementById("certificateCanvas");
+      const ctx = canvas.getContext("2d");
+      const image = new Image();
+      image.src = "Deep Cortex 2.0.png"; // Make sure this matches your image file name
+
+      image.onload = function () {
+        // Draw certificate background
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        // Add participant name
+        ctx.font = "bold 38px 'Times New Roman'";
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        ctx.fillText(name, canvas.width / 2, 395); // Adjust Y value to align perfectly
+
+        // Automatically trigger download
+        const link = document.createElement("a");
+        link.download = `${name}_DeepCortex2.0_Certificate.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      };
+
+      image.onerror = function () {
+        alert("❌ Error loading certificate image. Please check the file name or path.");
+      };
+    }
+  </script>
+</body>
+</html>
+
